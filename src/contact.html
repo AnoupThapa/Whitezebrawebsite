@@ -276,12 +276,11 @@
             <p>Thank you for contacting <span class="brand-color">Whitezebra</span> Consulting. Our team will review your inquiry and get back to you within 24 hours.</p>
           </div>
 
-          <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" style="margin-top: 1rem;">
-            <!-- Netlify hidden fields -->
-            <input type="hidden" name="form-name" value="contact" />
-            <input type="hidden" name="subject" value="New Contact Form Submission - Whitezebra Consulting" />
-            <div hidden>
-              <input name="bot-field" />
+          <form id="contactForm" name="contact" method="POST" action="/.netlify/functions/contact" style="margin-top: 1rem;">
+            <!-- Spam traps: humans never see or fill these -->
+            <div hidden aria-hidden="true">
+              <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              <input type="hidden" name="startedAt" id="startedAt" value="">
             </div>
 
             <div class="form-group">
@@ -420,6 +419,8 @@
       const contactForm = document.getElementById('contactForm');
       const successMessage = document.getElementById('successMessage');
       const submitBtn = document.getElementById('submitBtn');
+      const startedAt = document.getElementById('startedAt');
+      if (startedAt) startedAt.value = Date.now();
 
       if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
@@ -458,13 +459,24 @@
           submitBtn.disabled = true;
           submitBtn.textContent = 'Sending...';
 
-          // Netlify AJAX submission: POST to / with URL-encoded FormData
-          const formData = new FormData(contactForm);
-          fetch('/', {
+          // Send the enquiry to our own endpoint, which emails it to Gmail
+          const payload = {
+            name, email, message,
+            phone: document.getElementById('phone').value.trim(),
+            company: document.getElementById('company').value.trim(),
+            service: document.getElementById('service').value,
+            newsletter: document.getElementById('newsletter').checked,
+            website: contactForm.elements['website'].value,
+            startedAt: Number(document.getElementById('startedAt').value)
+          };
+          fetch('/.netlify/functions/contact', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams(formData).toString()
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
           })
+          .then(response => response.json().catch(() => ({})).then(data => {
+            if (!response.ok || !data.ok) throw new Error(data.error || ('Request failed with status ' + response.status));
+          }))
           .then(() => {
             // Set cooldown
             localStorage.setItem('lastSubmissionTime', Date.now().toString());
@@ -482,7 +494,7 @@
           })
           .catch(error => {
             console.error('Submission error:', error);
-            showToast('Something went wrong. Please try again or email us directly.', 'error');
+            showToast('Something went wrong. Please try again or email info.whitezebraconsulting@gmail.com directly.', 'error');
           })
           .finally(() => {
             submitBtn.disabled = false;
