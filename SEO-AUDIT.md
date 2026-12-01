@@ -47,3 +47,7 @@ Copy `src/blogs/template.json`, fill in the fields, run `npm run build`, commit 
 - Add 3-5 `keyTakeaways` that make sense when quoted on their own.
 - Add 3-5 real customer questions in `faq` with 1-3 sentence answers.
 - Set `updated` whenever you materially change the post.
+
+## Writing format for post sections
+
+`content.sections[].content` accepts plain text. Separate blocks with a blank line. Start lines with `- ` for a bullet list or `1. ` for a numbered list, `### ` for a sub-heading, and wrap text in `**double asterisks**` for bold. Use `[text](url)` for links. Text without blank lines (the older posts) is split into short paragraphs automatically.

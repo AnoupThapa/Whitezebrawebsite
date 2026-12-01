@@ -76,14 +76,39 @@ function prettyDate(d, short) {
         : { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
-/** Break a wall of text into readable paragraphs (3 sentences each) – easier for users and for passage-level retrieval. */
+/** Inline formatting: escape, highlight the brand, and turn **bold** into <strong>. */
+function inline(text) {
+    return highlightBrand(text)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+}
+
+/**
+ * Turn section text into HTML.
+ * Authored format (preferred): blocks separated by a blank line.
+ *   "- item" lines  -> <ul>,  "1. item" lines -> <ol>,  "### Title" -> <h3>,  anything else -> <p>
+ *   **bold** is supported inline.
+ * Legacy format (one long string, no blank lines): split into 3-sentence paragraphs.
+ */
 function toParagraphs(text, perParagraph = 3) {
-    const sentences = (text || '').split(/(?<=[.!?])\s+(?=[A-Z0-9'"(])/);
-    const out = [];
-    for (let i = 0; i < sentences.length; i += perParagraph) {
-        out.push(sentences.slice(i, i + perParagraph).join(' '));
+    text = text || '';
+    const authored = /\n\n|^\s*(- |\d+\. |### )/m.test(text);
+    if (!authored) {
+        const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z0-9'"(])/);
+        const out = [];
+        for (let i = 0; i < sentences.length; i += perParagraph) out.push(sentences.slice(i, i + perParagraph).join(' '));
+        return out.filter(Boolean).map(p => `<p>${inline(p)}</p>`).join('\n');
     }
-    return out.filter(Boolean).map(p => `<p>${highlightBrand(p)}</p>`).join('\n');
+    return text.split(/\n{2,}/).map(b => b.trim()).filter(Boolean).map(block => {
+        const lines = block.split('\n').map(l => l.trim());
+        if (lines.every(l => /^- /.test(l))) return `<ul>${lines.map(l => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
+        if (lines.every(l => /^\d+\.\s/.test(l))) return `<ol>${lines.map(l => `<li>${inline(l.replace(/^\d+\.\s/, ''))}</li>`).join('')}</ol>`;
+        if (lines[0].startsWith('### ')) {
+            const rest = lines.slice(1).join(' ');
+            return `<h3>${inline(lines[0].slice(4))}</h3>` + (rest ? `<p>${inline(rest)}</p>` : '');
+        }
+        return `<p>${inline(lines.join(' '))}</p>`;
+    }).join('\n');
 }
 
 function lastModified(file, fallback) {
@@ -290,6 +315,8 @@ const POST_CSS = `
     .post-content h2 { font-size: 1.6rem; color: var(--color-text-dark); margin: 3.5rem 0 1.25rem; scroll-margin-top: 120px; }
     .post-content h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
     .post-content p { margin-bottom: 1.5rem; font-size: 1.05rem; color: #222222; }
+    .post-content ul, .post-content ol { margin: 0 0 1.5rem; padding-left: 1.4rem; font-size: 1.05rem; color: #222222; }
+    .post-content li { margin-bottom: 0.6rem; }
     .post-faq { margin-top: 3.5rem; }
     .post-faq h2 { font-size: 1.6rem; margin-bottom: 1.25rem; }
     .post-faq h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
