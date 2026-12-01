@@ -80,5 +80,10 @@
       "back-office outsourcing",
       "offshore team"
     ]
-  }
+  },
+  "services": [
+    "admin-support",
+    "ecommerce"
+  ],
+  "image": "what-is-offshore-operations-support.jpg"
 }

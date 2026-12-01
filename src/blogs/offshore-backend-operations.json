@@ -78,8 +78,8 @@
     "conclusion": "If you want to cut operational costs by up to seventy percent, scale faster without hiring pain, improve efficiency, and free your core team to focus on growth, then it is time to build your offshore backend team with Whitezebra Consulting."
   },
   "seo": {
-    "metaTitle": "Offshore Backend Operations: 2026 Guide for Australian SMEs | Save 70% on Costs",
-    "metaDescription": "Complete guide to offshore backend operations for Australian SMEs, eCommerce, accounting firms, trades, agencies & startups. Cut costs by 70%, scale faster with teams in Nepal. Real case studies & ROI calculations.",
+    "metaTitle": "Offshore Backend Operations: 2026 Guide for Australian SMEs",
+    "metaDescription": "A guide to offshore backend operations for Australian SMEs, eCommerce, accounting firms, trades, agencies, and startups. Costs, security, and Nepal teams.",
     "keywords": [
       "offshore backend operations",
       "offshore staff Australia",
@@ -125,5 +125,9 @@
       "q": "Is my business data secure with an offshore team?",
       "a": "Whitezebra Consulting works with strict access controls, encrypted systems, confidentiality agreements and process-based work separation, and clients keep control of their data, systems and intellectual property."
     }
+  ],
+  "services": [
+    "accounting",
+    "admin-support"
   ]
 }

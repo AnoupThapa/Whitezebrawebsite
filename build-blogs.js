@@ -24,6 +24,20 @@ const SITE_NAME = 'Whitezebra Consulting';
 const GA_ID = 'G-YHBBRVH6XS';
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap';
 
+// Posts dated after TODAY are scheduled: they are skipped until their date arrives.
+// Override for testing: PUBLISH_DATE=2027-01-12 npm run build
+const TODAY = process.env.PUBLISH_DATE || new Date().toISOString().split('T')[0];
+let SCHEDULED = [];
+
+const SERVICE_NAMES = {
+    'digital-marketing': 'Digital Marketing',
+    'ecommerce': 'E-Commerce Management',
+    'graphic-design': 'Graphic Design',
+    'web-management': 'Website Management',
+    'accounting': 'Accounting Support',
+    'admin-support': 'Admin Support',
+};
+
 const ORG_ID = `${BASE_URL}/#organization`;
 const SITE_ID = `${BASE_URL}/#website`;
 
@@ -123,7 +137,7 @@ function lastModified(file, fallback) {
 }
 
 function getBlogPosts() {
-    return fs.readdirSync(BLOG_FOLDER)
+    const all = fs.readdirSync(BLOG_FOLDER)
         .filter(f => f.endsWith('.json') && f !== 'template.json' && f !== 'blog-index.json')
         .map(file => {
             try {
@@ -135,6 +149,9 @@ function getBlogPosts() {
         })
         .filter(Boolean)
         .sort((a, b) => new Date(b.date) - new Date(a.date));
+    const isLive = p => !p.draft && isoDate(p.date) <= TODAY;
+    SCHEDULED = all.filter(p => !isLive(p)).sort((a, b) => new Date(a.date) - new Date(b.date));
+    return all.filter(isLive);
 }
 
 function getRelatedPosts(currentPost, allPosts, limit = 3) {
@@ -146,7 +163,18 @@ function getRelatedPosts(currentPost, allPosts, limit = 3) {
 }
 
 function postImageUrl(post) {
-    return post.image ? `${BASE_URL}/src/blogs_images/${post.image}` : `${BASE_URL}/src/assets/whitezebra-meta.jpg`;
+    return post.image ? `${BASE_URL}/src/blogs_images/${post.image}` : `${BASE_URL}/src/assets/whitezebra-social.jpg`;
+}
+
+/** <picture> that only lists AVIF/WebP sources whose files exist (a 404 source would not fall back). */
+function pictureHTML(post, dir, imgAttrs) {
+    const base = path.basename(post.image, path.extname(post.image));
+    const has = ext => fs.existsSync(path.join('src', 'blogs_images', `${base}.${ext}`));
+    return `<picture>
+        ${has('avif') ? `<source type="image/avif" srcset="${dir}blogs_images/${base}.avif">` : ''}
+        ${has('webp') ? `<source type="image/webp" srcset="${dir}blogs_images/${base}.webp">` : ''}
+        <img src="${dir}blogs_images/${esc(post.image)}" ${imgAttrs}>
+      </picture>`;
 }
 
 // ---------- shared markup ----------
@@ -396,6 +424,9 @@ function generateBlogHTML(post, allPosts) {
         <div class="tag-list">${post.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       </div>` : '';
 
+    const ctaServices = (post.services || []).filter(id => SERVICE_NAMES[id]).length
+        ? ' Learn more about our ' + post.services.filter(id => SERVICE_NAMES[id]).map(id => `<a href="services.html#${id}">${SERVICE_NAMES[id]}</a>`).join(' and ') + ' services.'
+        : '';
     const related = getRelatedPosts(post, allPosts);
     const relatedHTML = related.length ? related.map(r => `
         <div class="related-post">
@@ -403,15 +434,9 @@ function generateBlogHTML(post, allPosts) {
           <div class="related-post-meta">${prettyDate(r.date, true)} • ${esc(r.readTime)}</div>
         </div>`).join('') : '<p style="color: #666; font-size: 0.9rem;">More guides coming soon.</p>';
 
-    const imageHTML = post.image ? (() => {
-        const base = path.basename(post.image, path.extname(post.image));
-        return `
-      <picture>
-        <source type="image/avif" srcset="./blogs_images/${base}.avif">
-        <source type="image/webp" srcset="./blogs_images/${base}.webp">
-        <img src="./blogs_images/${esc(post.image)}" alt="${esc(title)}" class="post-image" width="1200" height="630" fetchpriority="high">
-      </picture>`;
-    })() : '';
+    const imageHTML = post.image
+        ? pictureHTML(post, './', `alt="${esc(title)}" class="post-image" width="1200" height="630" fetchpriority="high"`)
+        : '';
 
     // One connected graph: Organization <- WebSite <- WebPage/BlogPosting <- BreadcrumbList (+ FAQPage)
     const graph = [
@@ -475,6 +500,7 @@ function generateBlogHTML(post, allPosts) {
   <meta property="og:description" content="${esc(metaDescription)}">
   <meta property="og:image" content="${imageUrl}">
   <meta property="og:image:alt" content="${esc(title)}">
+  ${post.image ? '<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">' : ''}
   <meta property="article:published_time" content="${published}">
   <meta property="article:modified_time" content="${modified}">
   <meta property="article:section" content="${esc(post.category)}">
@@ -488,6 +514,7 @@ function generateBlogHTML(post, allPosts) {
 
   <link rel="icon" type="image/png" href="assets/whitezebra-logo.png">
   <link rel="canonical" href="${pageUrl}">
+  <link rel="alternate" type="application/rss+xml" title="Whitezebra Journal" href="${BASE_URL}/feed.xml">
 
   <!-- Fonts: preconnect + non-blocking stylesheet (replaces CSS @import) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -550,7 +577,7 @@ ${ld({ '@context': 'https://schema.org', '@graph': graph })}
 
       <div class="post-cta">
         <strong>Need an offshore operations team?</strong>
-        <p style="margin: 0.5rem 0 1rem;">Whitezebra Consulting supports e-commerce, marketing, accounting and admin workflows from Kathmandu, Nepal.</p>
+        <p style="margin: 0.5rem 0 1rem;">Whitezebra Consulting supports e-commerce, marketing, accounting and admin workflows from Kathmandu, Nepal.${ctaServices}</p>
         <a href="contact.html" class="btn btn-primary">Request a free consultation</a>
       </div>
 
@@ -582,15 +609,11 @@ ${ld({ '@context': 'https://schema.org', '@graph': graph })}
 
 // ---------- blog listing (static, crawlable) ----------
 
-function blogCardHTML(post) {
-    const base = post.image ? path.basename(post.image, path.extname(post.image)) : '';
+function blogCardHTML(post, dir = '') {
+    const imgDir = dir || './';
     const img = post.image ? `
           <div style="width: 100%; height: 220px; overflow: hidden; border-bottom: 1px solid var(--color-border); margin-bottom: 1.5rem; background-color: var(--color-border); position: relative;">
-            <picture style="width: 100%; height: 100%; display: block;">
-              <source type="image/avif" srcset="./blogs_images/${base}.avif">
-              <source type="image/webp" srcset="./blogs_images/${base}.webp">
-              <img src="./blogs_images/${esc(post.image)}" alt="${esc(normalizeBrand(post.title))}" style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: var(--transition-smooth);" class="blog-card-img" loading="lazy" width="400" height="220">
-            </picture>
+            ${pictureHTML(post, imgDir, `alt="${esc(normalizeBrand(post.title))}" style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: var(--transition-smooth);" class="blog-card-img" loading="lazy" width="400" height="220"`)}
           </div>` : '';
     return `
         <article class="blog-card">${img}
@@ -598,7 +621,7 @@ function blogCardHTML(post) {
             <div>
               <span class="blog-card-category">${esc(post.category)}</span>
               <h3 class="serif-font" style="font-size: 1.35rem; line-height: 1.3; margin-bottom: 1rem; font-weight: 500;">
-                <a href="${post.slug}.html">${esc(normalizeBrand(post.title))}</a>
+                <a href="${dir}${post.slug}.html">${esc(normalizeBrand(post.title))}</a>
               </h3>
               <p style="font-size: 0.9rem; color: #555555; margin-bottom: 1.5rem; line-height: 1.6;">${esc(normalizeBrand(post.excerpt))}</p>
             </div>
@@ -621,7 +644,7 @@ function updateBlogListing(allPosts) {
     if (!fs.existsSync(file)) return;
     let html = fs.readFileSync(file, 'utf-8');
 
-    const cards = allPosts.map(blogCardHTML).join('\n');
+    const cards = allPosts.map(p => blogCardHTML(p)).join('\n');
     const withGrid = injectBetween(html, '<!-- BLOG_GRID_START -->', '<!-- BLOG_GRID_END -->', `\n${cards}\n        `);
     if (!withGrid) {
         console.warn('⚠️  blog.html is missing BLOG_GRID markers – listing not updated');
@@ -665,6 +688,99 @@ function updateBlogListing(allPosts) {
 
     fs.writeFileSync(file, html, 'utf-8');
     console.log('✅ Updated: src/blog.html (static post cards + JSON-LD)');
+}
+
+// ---------- internal linking: home page "From the journal" + per-service guide links ----------
+
+function updateHomeLatest(allPosts) {
+    const file = 'index.html';
+    if (!fs.existsSync(file)) return;
+    const html = fs.readFileSync(file, 'utf-8');
+    const latest = allPosts.slice(0, 3);
+    const section = latest.length ? `
+    <!-- From the journal (generated by build-blogs.js: latest published posts) -->
+    <section class="journal-section section-padding" id="journal" style="border-top: 1px solid var(--color-border);">
+      <div class="container">
+        <div class="section-title-wrapper">
+          <span class="eyebrow">From the journal</span>
+          <h2 class="section-title">Guides for working with an offshore team.</h2>
+          <p class="section-subtitle">Practical, plain-English advice on offshore operations, e-commerce, marketing and admin support.</p>
+        </div>
+        <div class="blog-grid">${latest.map(p => blogCardHTML(p, 'src/')).join('\n')}
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+          <a href="src/blog.html" class="btn btn-secondary">Read all guides</a>
+        </div>
+      </div>
+    </section>
+` : '\n';
+    const out = injectBetween(html, '<!-- HOME_LATEST_START -->', '<!-- HOME_LATEST_END -->', section);
+    if (!out) { console.warn('⚠️  index.html is missing HOME_LATEST markers'); return; }
+    fs.writeFileSync(file, out, 'utf-8');
+    console.log('✅ Updated: index.html (latest guides)');
+}
+
+function updateServiceGuides(allPosts) {
+    const file = path.join(OUTPUT_FOLDER, 'services.html');
+    if (!fs.existsSync(file)) return;
+    let html = fs.readFileSync(file, 'utf-8');
+    for (const id of Object.keys(SERVICE_NAMES)) {
+        const posts = allPosts.filter(p => (p.services || []).includes(id)).slice(0, 3);
+        const block = posts.length
+            ? `\n            <p class="service-guides"><strong>Guides:</strong> ${posts.map(p => `<a href="${p.slug}.html">${esc(normalizeBrand(p.title))}</a>`).join(' · ')}</p>\n            `
+            : '';
+        const out = injectBetween(html, `<!-- GUIDES:${id}:START -->`, `<!-- GUIDES:${id}:END -->`, block);
+        if (out) html = out; else console.warn(`⚠️  services.html is missing GUIDES:${id} markers`);
+    }
+    fs.writeFileSync(file, html, 'utf-8');
+    console.log('✅ Updated: src/services.html (guide links)');
+}
+
+/** Warn about links from a post to another post that is not published (would 404). */
+function checkInternalLinks(allPosts) {
+    const live = new Set(allPosts.map(p => p.slug));
+    const all = [...allPosts, ...SCHEDULED];
+    let bad = 0;
+    for (const p of all) {
+        const text = JSON.stringify(p.content || {});
+        for (const m of text.matchAll(/\]\(([a-z0-9-]+)\.html(?:#[a-z-]+)?\)/g)) {
+            const target = m[1];
+            const known = all.some(x => x.slug === target) || ['services', 'about', 'contact', 'blog', 'ourteam'].includes(target);
+            const reachable = live.has(target) || ['services', 'about', 'contact', 'blog', 'ourteam'].includes(target);
+            const published = live.has(p.slug);
+            if (!known) { console.warn(`⚠️  ${p.slug}: links to unknown page ${target}.html`); bad++; }
+            else if (published && !reachable) { console.warn(`⚠️  ${p.slug}: links to scheduled post ${target}.html (404 until it is published)`); bad++; }
+        }
+    }
+    return bad;
+}
+
+function generateRss(allPosts) {
+    const rfc822 = d => new Date(d + 'T08:00:00Z').toUTCString();
+    const xmlEsc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const newest = allPosts[0] ? rfc822(isoDate(allPosts[0].updated || allPosts[0].date)) : new Date().toUTCString();
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Whitezebra Journal</title>
+    <link>${BASE_URL}/src/blog.html</link>
+    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Guides on offshore operations, e-commerce management, digital marketing and admin support from Whitezebra Consulting.</description>
+    <language>en</language>
+    <lastBuildDate>${newest}</lastBuildDate>
+${allPosts.map(p => `    <item>
+      <title>${xmlEsc(normalizeBrand(p.title))}</title>
+      <link>${BASE_URL}/src/${p.slug}.html</link>
+      <guid isPermaLink="true">${BASE_URL}/src/${p.slug}.html</guid>
+      <pubDate>${rfc822(isoDate(p.date))}</pubDate>
+      <category>${xmlEsc(p.category)}</category>
+      <description>${xmlEsc(normalizeBrand(p.excerpt))}</description>
+    </item>`).join('\n')}
+  </channel>
+</rss>
+`;
+    fs.writeFileSync('./feed.xml', xml, 'utf-8');
+    console.log(`✅ Generated: feed.xml (${allPosts.length} items)`);
 }
 
 // ---------- sitemap + llms.txt ----------
@@ -748,7 +864,22 @@ fs.writeFileSync(
 console.log(`📑 Generated: blog-index.json with ${blogFileNames.length} posts`);
 
 updateBlogListing(allPosts);
+updateHomeLatest(allPosts);
+updateServiceGuides(allPosts);
 generateSitemap(allPosts);
 generateLlmsTxt(allPosts);
+generateRss(allPosts);
+checkInternalLinks(allPosts);
+
+// A scheduled post must not be reachable before its date, even if a stale page was generated earlier.
+SCHEDULED.forEach(p => {
+    const stale = path.join(OUTPUT_FOLDER, `${p.slug}.html`);
+    if (p.slug && fs.existsSync(stale)) { fs.unlinkSync(stale); console.log(`🧹 Removed early page: ${p.slug}.html`); }
+});
+
+if (SCHEDULED.length) {
+    console.log(`\n🗓️  ${SCHEDULED.length} scheduled post(s) (today is ${TODAY}):`);
+    SCHEDULED.forEach(p => console.log(`   ${isoDate(p.date)}  ${p.slug}`));
+}
 
 console.log(`\n✨ Done: ${generatedCount} post pages, listing, sitemap and llms.txt updated.\n`);

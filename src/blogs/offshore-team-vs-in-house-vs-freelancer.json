@@ -84,5 +84,9 @@
       "in-house vs outsourced",
       "offshore staffing"
     ]
-  }
+  },
+  "services": [
+    "admin-support"
+  ],
+  "image": "offshore-team-vs-in-house-vs-freelancer.jpg"
 }
