@@ -18,6 +18,9 @@ class BlogEngine {
    */
   async init() {
     await this.loadBlogPosts();
+    // The post cards are pre-rendered into blog.html by build-blogs.js (so crawlers see them).
+    // If the JSON could not be loaded, leave that static markup untouched.
+    if (this.posts.length === 0) return;
     this.setupEventListeners();
     this.renderBlogPosts();
     this.renderPagination();

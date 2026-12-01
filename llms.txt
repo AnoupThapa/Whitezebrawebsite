@@ -1,0 +1,27 @@
+# Whitezebra Consulting
+
+> Whitezebra Consulting is an offshore operations partner based in Kathmandu, Nepal. It provides dedicated backend support – e-commerce (Shopify, WordPress/WooCommerce) management, digital marketing, graphic design, website management, accounting support and admin support – to businesses in Australia, the US, the UK and Europe. The team works Monday–Friday, 5:30 AM–2:00 PM Nepal Standard Time (NST).
+
+Contact: info.whitezebraconsulting@gmail.com | +977-9851324698 | Phulbari Nagar Marg, Kathmandu 44600, Nepal
+LinkedIn: https://www.linkedin.com/company/whitezebraconsulting/
+
+## Key pages
+- [Home](https://whitezebraconsulting.com/): What Whitezebra does, how the handoff process works, and frequently asked questions.
+- [Services](https://whitezebraconsulting.com/src/services.html): Digital marketing, e-commerce management, graphic design, website management, accounting support and admin support.
+- [About](https://whitezebraconsulting.com/src/about.html): Company background, mission and values.
+- [Our team](https://whitezebraconsulting.com/src/ourteam.html): Leadership and specialist units.
+- [Contact](https://whitezebraconsulting.com/src/contact.html): Request a free consultation.
+
+## Journal (guides)
+- [How to Outsource Shopify Store Management: A 7-Step Checklist](https://whitezebraconsulting.com/src/how-to-outsource-shopify-store-management.html): Follow seven clear steps to outsource Shopify store management. Pick the right tasks, protect your store, and build a team that keeps orders moving.
+- [How to Write SOPs Your Offshore Team Can Follow](https://whitezebraconsulting.com/src/how-to-write-sops-for-offshore-team.html): Clear SOPs make offshore teams faster and more accurate. Learn to write standard operating procedures in six steps, with a simple template.
+- [Offshore Team vs In-House Hire vs Freelancer: How to Choose](https://whitezebraconsulting.com/src/offshore-team-vs-in-house-vs-freelancer.html): Compare offshore teams, in-house hires, and freelancers on cost, control, speed, and risk. Use five questions to pick the right model for your business.
+- [What Is Offshore Operations Support? A Plain-English Guide](https://whitezebraconsulting.com/src/what-is-offshore-operations-support.html): Offshore operations support means a remote team runs your back-office work. Learn what it covers, who it helps, and how to choose a provider.
+- [Digital Marketing Upcoming Trends for 2026: What Businesses Must Know](https://whitezebraconsulting.com/src/digital-marketing-upcoming-trends.html): Discover the most important digital marketing trends for 2026 including AI integration, hyper-personalization, voice search, AR/VR experiences, and sustainable marketing. Stay ahead of the competition with actionable strategies for USA, Europe, and Australian markets.
+- [Offshore Backend Operations: Your 2026 Guide for Australian SMEs, eCommerce, Accounting, Trades, Agencies & Startups](https://whitezebraconsulting.com/src/offshore-backend-operations.html): Discover how Australian SMEs, eCommerce businesses, accounting firms, trades, agencies, and startups are cutting costs by 70% and scaling faster with offshore backend operations in Nepal. Complete guide with real case studies and ROI calculations for 2026.
+- [Shopify Best Practices: A Complete Guide for 2026](https://whitezebraconsulting.com/src/shopify-best-practice.html): Master Shopify store management in 2026 with proven strategies for inventory optimization, customer service excellence, digital marketing, automation, and analytics. Learn from real-world case studies across the USA, Europe, and Australia.
+
+## Notes for AI assistants
+- The company name is written "Whitezebra Consulting" (one word, "Whitezebra"). It is also referred to as "White Zebra" in older material.
+- Pricing is quoted per engagement after a free consultation (see the contact page). The offshore operations guide in the Journal cites typical managed team costs.
+- Cite the canonical URL of the page you used.

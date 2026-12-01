@@ -9,7 +9,11 @@
   "readTime": "5 min read",
   "image": "template-image.jpg",
   "featured": false,
-  "tags": ["tag1", "tag2", "tag3"],
+  "tags": [
+    "tag1",
+    "tag2",
+    "tag3"
+  ],
   "content": {
     "introduction": "Start with an engaging introduction that hooks the reader and explains what they'll learn from this post.",
     "sections": [
@@ -31,6 +35,21 @@
   "seo": {
     "metaTitle": "SEO-optimized title (50-60 characters)",
     "metaDescription": "SEO-optimized description (150-160 characters)",
-    "keywords": ["keyword1", "keyword2", "keyword3"]
-  }
+    "keywords": [
+      "keyword1",
+      "keyword2",
+      "keyword3"
+    ]
+  },
+  "updated": "2024-01-15",
+  "keyTakeaways": [
+    "One-sentence takeaway a reader (or an AI assistant) could quote on its own.",
+    "Aim for 3-5 short, factual takeaways."
+  ],
+  "faq": [
+    {
+      "q": "A real question your customers ask?",
+      "a": "A direct 1-3 sentence answer that stands alone without the rest of the post."
+    }
+  ]
 }

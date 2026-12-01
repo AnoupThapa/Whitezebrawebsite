@@ -1,0 +1,88 @@
+{
+  "author": "Whitezebra Team",
+  "date": "2026-12-01",
+  "updated": "2026-12-01",
+  "featured": false,
+  "id": "how-to-write-sops-for-offshore-team",
+  "slug": "how-to-write-sops-for-offshore-team",
+  "title": "How to Write SOPs Your Offshore Team Can Follow",
+  "category": "Operations",
+  "readTime": "5 min read",
+  "excerpt": "Clear SOPs make offshore teams faster and more accurate. Learn to write standard operating procedures in six steps, with a simple template.",
+  "tags": [
+    "SOP",
+    "standard operating procedures",
+    "offshore team",
+    "process",
+    "onboarding"
+  ],
+  "content": {
+    "introduction": "A standard operating procedure (SOP) is a written guide for one task. A good SOP lets a new team member do the work right the first time. Write each SOP in six steps. Name the task, state the goal, list the tools, number the steps, show examples, and define \"done\".",
+    "sections": [
+      {
+        "heading": "Why SOPs matter more with a remote team",
+        "content": "A remote team cannot lean over and ask a quick question. Written steps replace that conversation. Good SOPs help you in four ways:\n\n- New people learn faster.\n- Work stays consistent from person to person.\n- You spend less time answering the same questions.\n- Your process survives staff changes."
+      },
+      {
+        "heading": "The six-step SOP method",
+        "content": "Use this method for every task:\n\n1. **Name the task.** Use a plain title, such as \"Process a new Shopify order\".\n2. **State the goal.** Write one sentence on why the task matters.\n3. **List the tools.** Name each app, login, and file the person needs.\n4. **Number the steps.** Write one action per step. Start each step with a verb.\n5. **Show examples.** Add screenshots, sample emails, or a short screen recording.\n6. **Define \"done\".** Describe the result you expect and where to record it."
+      },
+      {
+        "heading": "A simple SOP template",
+        "content": "Copy this outline into a shared document:\n\n- **Title:** the name of the task.\n- **Owner:** the person who updates the SOP.\n- **Goal:** why the task matters.\n- **Tools and access:** apps, logins, and files.\n- **Steps:** numbered actions.\n- **Examples:** screenshots or samples.\n- **Done means:** the finished result.\n- **Escalation:** who to contact when something looks wrong."
+      },
+      {
+        "heading": "Tips for clear writing",
+        "content": "Clear writing prevents errors. Follow these tips:\n\n- Use short sentences.\n- Write one action per step.\n- Choose active verbs, such as \"click\", \"send\", and \"check\".\n- Avoid jargon. Explain any term you must use.\n- Add a screenshot where the screen can confuse a reader."
+      },
+      {
+        "heading": "How to test an SOP",
+        "content": "Test every SOP before you rely on it. Give it to someone who does not know the task. Watch where they stop or guess. Each stop shows a gap in your steps. Fix the gap and test again."
+      },
+      {
+        "heading": "Keep your SOPs current",
+        "content": "Processes change. Old steps cause mistakes. Give every SOP an owner. Review each one every few months. Review it again after any change to your tools or rules. Ask your team for feedback, because they use the steps every day."
+      },
+      {
+        "heading": "How Whitezebra Consulting builds SOPs with clients",
+        "content": "SOPs sit at the heart of our onboarding. After the discovery call, we write the SOPs with you. We also assign resources and prepare secure access. The team then starts work under close review and improves the steps as it learns.\n\nLearn more about this process on our [services page](services.html)."
+      }
+    ],
+    "conclusion": "Clear SOPs turn your knowledge into steps that anyone can follow. Start with your most frequent task. Write it in six steps, test it, and improve it. Then repeat for the next task."
+  },
+  "keyTakeaways": [
+    "An SOP is a written guide for one task. It lets a new person do the work right the first time.",
+    "Use six steps: name the task, state the goal, list the tools, number the steps, show examples, define \"done\".",
+    "Write short sentences with one action per step and active verbs.",
+    "Test each SOP with someone new and review it every few months."
+  ],
+  "faq": [
+    {
+      "q": "What is an SOP?",
+      "a": "An SOP, or standard operating procedure, is a written guide that explains how to complete one task step by step."
+    },
+    {
+      "q": "How long should an SOP be?",
+      "a": "Keep it as short as the task allows. Most SOPs fit on one or two pages. Split long tasks into separate SOPs."
+    },
+    {
+      "q": "How do I know if my SOP works?",
+      "a": "Give it to someone who does not know the task. If they finish it correctly without help, the SOP works."
+    },
+    {
+      "q": "Who writes the SOPs when I work with Whitezebra Consulting?",
+      "a": "We write them with you during onboarding, based on your workflows. You review and approve them before the team starts."
+    }
+  ],
+  "seo": {
+    "metaTitle": "How to Write SOPs Your Offshore Team Can Follow",
+    "metaDescription": "Learn how to write clear SOPs in six steps, with a simple template. Help your offshore team work faster and make fewer mistakes.",
+    "keywords": [
+      "how to write SOPs",
+      "SOP template",
+      "standard operating procedures",
+      "offshore team onboarding",
+      "process documentation"
+    ]
+  }
+}

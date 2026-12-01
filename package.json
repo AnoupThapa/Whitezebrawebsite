@@ -1,9 +1,12 @@
 {
   "name": "whitezebrawebsite",
   "version": "1.0.0",
-  "description": "Whitezebra Consulting - Premium Offshore Operations",
+  "description": "Whitezebra Consulting - Offshore Operations Partner",
   "scripts": {
-    "build:blog": "node build-blogs.js"
+    "build": "node build-blogs.js && node minify.js",
+    "build:blog": "node build-blogs.js",
+    "minify": "node minify.js",
+    "images": "node optimize-images.js"
   },
   "engines": {
     "node": ">=14.0.0"
