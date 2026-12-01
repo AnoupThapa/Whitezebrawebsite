@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = "."
 
+# Emails each contact-form submission to Gmail (see netlify/functions/submission-created.js)
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 # ---------- Security + SEO headers ----------
 [[headers]]
   for = "/*"
