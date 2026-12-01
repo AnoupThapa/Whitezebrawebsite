@@ -1,0 +1,92 @@
+{
+  "id": "manage-offshore-team-across-time-zones",
+  "author": "Whitezebra Team",
+  "featured": false,
+  "slug": "manage-offshore-team-across-time-zones",
+  "date": "2027-01-12",
+  "category": "Strategy",
+  "readTime": "5 min read",
+  "title": "How to Manage an Offshore Team Across Time Zones",
+  "excerpt": "Manage an offshore team across time zones with clear handovers, a shared overlap window, and written updates. Use this practical guide.",
+  "tags": [
+    "time zones",
+    "remote management",
+    "offshore team",
+    "communication",
+    "handover"
+  ],
+  "content": {
+    "introduction": "You can manage an offshore team across time zones with three habits. Agree a shared overlap window. Use a written daily handover. Keep one task board as the source of truth. These habits turn a time gap into a daily work cycle.",
+    "sections": [
+      {
+        "heading": "Set a shared overlap window",
+        "content": "Even a short overlap helps. Pick one or two hours when both sides are online. Use that window for questions, approvals, and quick calls. Do deep work outside it.\n\nOur team works Monday to Friday, 5:30 AM to 2:00 PM Nepal Standard Time. Ask any provider for their hours before you sign."
+      },
+      {
+        "heading": "Write a daily handover",
+        "content": "A written handover replaces hallway chat. Ask your team to send one at the end of each day. Include these items:\n\n- What they finished today.\n- What they will do next.\n- What blocks them.\n- What they need from you."
+      },
+      {
+        "heading": "Use one task board",
+        "content": "A single board keeps everyone on the same page. Tools such as Asana, ClickUp, Trello, or Jira all work well. Follow these rules:\n\n- Every task has one owner.\n- Every task has a due date.\n- Every task has a link to its written steps.\n- Questions go in the task comments, not in private chats."
+      },
+      {
+        "heading": "Prefer writing over calls",
+        "content": "Written messages work across time zones. The reader can answer at the right hour. Follow these tips:\n\n- Give context in the first sentence.\n- Ask one clear question per message.\n- State a deadline.\n- Add a screenshot or short video for hard topics."
+      },
+      {
+        "heading": "Define what is urgent",
+        "content": "Without a rule, everything feels urgent. Write a short list of true urgent cases. Add the fastest way to reach you for each one. Treat everything else as normal work."
+      },
+      {
+        "heading": "Hold a short weekly call",
+        "content": "A 30-minute call each week builds trust. Use this simple agenda:\n\n1. Review last week's results.\n2. Check this week's priorities.\n3. Fix problems in the steps.\n4. Share praise and feedback."
+      },
+      {
+        "heading": "Plan for public holidays",
+        "content": "Your team and your business may have different holidays. Share a calendar with both sets of dates. Plan cover for busy days. Tell the team early about launches and sales.\n\nFor more on setting up a team, read our guide to [writing SOPs for an offshore team](how-to-write-sops-for-offshore-team.html) and our overview of [offshore operations support](what-is-offshore-operations-support.html).\n\nWhitezebra Consulting works with clients in Australia, the US, the UK, and Europe. You can [contact us](contact.html) to discuss the right schedule for your business."
+      }
+    ],
+    "conclusion": "Time zones are a planning problem, not a barrier. Agree an overlap window, use written handovers, and keep one task board. Then your work moves forward while you sleep."
+  },
+  "keyTakeaways": [
+    "Agree a shared overlap window of one or two hours for questions and approvals.",
+    "Ask for a written daily handover with finished work, next steps, blockers, and needs.",
+    "Keep one task board with an owner, a due date, and written steps for every task.",
+    "Write down what counts as urgent and plan for public holidays on both sides."
+  ],
+  "faq": [
+    {
+      "q": "How do I manage an offshore team in a different time zone?",
+      "a": "Agree a shared overlap window, ask for a written daily handover, keep one task board, and prefer clear written messages over calls."
+    },
+    {
+      "q": "What should a daily handover include?",
+      "a": "Include what the team finished, what they will do next, what blocks them, and what they need from you."
+    },
+    {
+      "q": "What are the working hours of the Whitezebra Consulting team?",
+      "a": "The team works Monday to Friday, 5:30 AM to 2:00 PM Nepal Standard Time."
+    },
+    {
+      "q": "How often should I hold a call with my offshore team?",
+      "a": "A 30-minute weekly call works well for most teams, with written updates every day."
+    }
+  ],
+  "seo": {
+    "metaTitle": "How to Manage an Offshore Team Across Time Zones",
+    "metaDescription": "Manage an offshore team across time zones with an overlap window, written handovers, and one task board. A practical guide.",
+    "keywords": [
+      "manage offshore team",
+      "time zone management",
+      "remote team handover",
+      "offshore team communication",
+      "work across time zones"
+    ]
+  },
+  "updated": "2027-01-12",
+  "services": [
+    "admin-support"
+  ],
+  "image": "manage-offshore-team-across-time-zones.jpg"
+}

@@ -1,0 +1,93 @@
+{
+  "id": "outsource-shopify-customer-support",
+  "author": "Whitezebra Team",
+  "featured": false,
+  "slug": "outsource-shopify-customer-support",
+  "date": "2026-12-22",
+  "category": "E-commerce",
+  "readTime": "5 min read",
+  "title": "Outsource Shopify Customer Support: What to Hand Over and How to Measure It",
+  "excerpt": "Learn how to outsource Shopify customer support. See what to hand over, how to build a support playbook, and which numbers to track.",
+  "tags": [
+    "shopify",
+    "customer support",
+    "outsourcing",
+    "e-commerce",
+    "helpdesk"
+  ],
+  "content": {
+    "introduction": "You can outsource Shopify customer support without losing control. Give your team a clear playbook, set refund limits, and track a few key numbers. A trained team answers customers fast. You handle the hard cases and the policy decisions.",
+    "sections": [
+      {
+        "heading": "What a support team can handle",
+        "content": "Most store questions repeat. A trained team can answer them well. Common tasks include:\n\n- Order status and tracking questions.\n- Shipping delay updates.\n- Product questions from your catalog.\n- Return and exchange requests.\n- Refunds within limits you set.\n- Messages from email, chat, and social media."
+      },
+      {
+        "heading": "What to keep with you",
+        "content": "Some cases need your judgment. Keep these in your hands:\n\n- Policy changes.\n- Refunds above the limit you set.\n- Angry or legal complaints.\n- Supplier problems.\n- Anything that could harm your brand.\n\nWrite an escalation rule so the team knows when to pass a case to you."
+      },
+      {
+        "heading": "Build a support playbook",
+        "content": "A playbook turns your knowledge into answers anyone can give. Include these parts:\n\n- **Tone guide.** Describe how your brand sounds, with three good examples.\n- **Saved replies.** Write short templates for the top 20 questions.\n- **Policy summary.** List shipping, returns, and refund rules on one page.\n- **Escalation rules.** State who handles each type of problem.\n- **Do and don't list.** Name what the team must never promise.\n\nOur guide to [writing SOPs for an offshore team](how-to-write-sops-for-offshore-team.html) shows how to write clear steps."
+      },
+      {
+        "heading": "Set up your tools safely",
+        "content": "Protect your store before anyone answers a customer. Follow these rules:\n\n- Create a staff account for each person.\n- Limit permissions to orders and customers.\n- Turn on two-step verification.\n- Keep payment and app settings with the owner.\n\nOur checklist on how to [outsource Shopify store management](how-to-outsource-shopify-store-management.html) covers safe access in detail."
+      },
+      {
+        "heading": "Measure what matters",
+        "content": "Track the same numbers every week. Good choices include:\n\n- Time to first reply.\n- Time to resolve a case.\n- Customer satisfaction score.\n- Share of cases reopened.\n- Number of cases passed to you.\n\nCompare these numbers with your results before the handover."
+      },
+      {
+        "heading": "Hold a weekly review",
+        "content": "A short weekly review keeps quality high. Read five real conversations together. Praise what worked. Fix what did not. Add new saved replies for any question that repeats."
+      },
+      {
+        "heading": "How Whitezebra Consulting supports Shopify stores",
+        "content": "Whitezebra Consulting manages customer support for e-commerce stores as part of its [e-commerce management service](services.html#ecommerce). Our dedicated team works with your playbook and reports back each day.\n\nRead our full [Shopify best practices guide](shopify-best-practice.html) for more ways to run a smooth store."
+      }
+    ],
+    "conclusion": "Good support builds repeat customers. Hand over routine questions, keep policy and tough cases, and measure results each week. A clear playbook makes that easy."
+  },
+  "keyTakeaways": [
+    "A trained team can handle order status, shipping updates, product questions, returns, and refunds within your limits.",
+    "Keep policy changes, large refunds, and serious complaints with you.",
+    "Build a playbook with a tone guide, saved replies, policy summary, and escalation rules.",
+    "Track first reply time, resolution time, satisfaction, reopened cases, and escalations."
+  ],
+  "faq": [
+    {
+      "q": "Can I outsource Shopify customer support?",
+      "a": "Yes. A trained team can answer order, shipping, product, and return questions using your playbook. You keep policy decisions and difficult cases."
+    },
+    {
+      "q": "What should be in a support playbook?",
+      "a": "Include a tone guide and saved replies for common questions. Add a one-page policy summary and escalation rules. List what the team must never promise."
+    },
+    {
+      "q": "Which numbers should I track?",
+      "a": "Track time to first reply and time to resolve. Add customer satisfaction, reopened cases, and cases passed to you."
+    },
+    {
+      "q": "Does Whitezebra Consulting handle customer support?",
+      "a": "Yes. Customer support is part of the e-commerce management and admin support services from Whitezebra Consulting."
+    }
+  ],
+  "seo": {
+    "metaTitle": "Outsource Shopify Customer Support: Hand Over and Measure",
+    "metaDescription": "Learn how to outsource Shopify customer support. See what to hand over, how to build a playbook, and which numbers to track.",
+    "keywords": [
+      "outsource shopify customer support",
+      "shopify support outsourcing",
+      "ecommerce customer service outsourcing",
+      "shopify helpdesk",
+      "support playbook"
+    ]
+  },
+  "updated": "2026-12-22",
+  "services": [
+    "ecommerce",
+    "admin-support"
+  ],
+  "image": "outsource-shopify-customer-support.jpg"
+}

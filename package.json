@@ -6,7 +6,8 @@
     "build": "node build-blogs.js && node minify.js",
     "build:blog": "node build-blogs.js",
     "minify": "node minify.js",
-    "images": "node optimize-images.js"
+    "images": "node optimize-images.js",
+    "seo:check": "node seo-check.js"
   },
   "engines": {
     "node": ">=14.0.0"

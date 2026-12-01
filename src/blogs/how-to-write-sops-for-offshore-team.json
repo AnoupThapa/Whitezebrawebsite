@@ -84,5 +84,9 @@
       "offshore team onboarding",
       "process documentation"
     ]
-  }
+  },
+  "services": [
+    "admin-support"
+  ],
+  "image": "how-to-write-sops-for-offshore-team.jpg"
 }

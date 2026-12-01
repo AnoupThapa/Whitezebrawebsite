@@ -51,3 +51,22 @@ Copy `src/blogs/template.json`, fill in the fields, run `npm run build`, commit 
 ## Writing format for post sections
 
 `content.sections[].content` accepts plain text. Separate blocks with a blank line. Start lines with `- ` for a bullet list or `1. ` for a numbered list, `### ` for a sub-heading, and wrap text in `**double asterisks**` for bold. Use `[text](url)` for links. Text without blank lines (the older posts) is split into short paragraphs automatically.
+
+## Second pass (content, internal links, schema, technical)
+
+| Area | Change |
+|------|--------|
+| Scheduling | Posts dated in the future are hidden (no page, link, sitemap, RSS or `llms.txt` entry) until their date. A daily GitHub Action (`.github/workflows/publish-scheduled.yml`) rebuilds and commits to `main` so Netlify deploys newly due posts. `PUBLISH_DATE=YYYY-MM-DD npm run build` previews a future date. |
+| New content | Six posts scheduled weekly (Tuesdays, 2026-12-08 to 2027-01-12): offshore bookkeeping, choosing a partner, Shopify support, social media, admin tasks, time zones. Plus four posts published earlier. Every post has key takeaways, an FAQ with matching `FAQPage` schema, and a branded 1200x630 image in JPEG/WebP/AVIF. |
+| Internal links | Posts link to related posts and to the matching service section. Services page shows "Guides" links per service (generated, only to published posts). Home page shows the three latest guides. Build warns if a published post links to an unpublished one. Footer lists Our Team. |
+| FAQs and schema | Visible FAQs (with identical `FAQPage` JSON-LD) now on Home, Services, About, Contact and every post. `seo-check.js` fails if schema text and visible text differ. |
+| Metadata | Social image is now a 1200x630 card (was a 1200x1200 logo). Older post titles and descriptions shortened to fit search results; the unverified "Save 70%" claim was dropped from a title. |
+| Technical | RSS feed (`/feed.xml`, linked from every page), correct feed content type, heading order fixed (no skipped levels), visually hidden H2 on the blog index, `<picture>` only lists image formats that exist. |
+| Tooling | `npm run seo:check` audits every page: title/description length and duplicates, one H1, canonical/og:url, JSON-LD validity, schema vs visible FAQ, image alt and files, broken links and anchors, orphan pages, sitemap/robots/feed consistency. |
+
+### Still open
+- Verify statistics and pricing claims (see above); consider an author byline with a real person and LinkedIn link for each post.
+- Add real client case studies and reviews; dedicated landing pages per service and per audience.
+- Authenticate the sending domain in Brevo and add a privacy policy and terms page.
+- Submit `sitemap.xml` and `feed.xml` in Google Search Console and Bing Webmaster Tools. Consider IndexNow for Bing.
+- Remove the demo admin pages, and the Neon variables from Netlify.
