@@ -83,5 +83,31 @@
       "micro-influencers",
       "USA Europe Australia"
     ]
-  }
+  },
+  "updated": "2026-12-01",
+  "keyTakeaways": [
+    "AI is moving into content generation, customer support and predictive analytics, helping teams target campaigns more precisely.",
+    "Hyper-personalisation – tailored recommendations, content and offers – is becoming a baseline expectation.",
+    "Voice and conversational search reward natural-language content, FAQs and structured data.",
+    "Short-form video, AR/VR and interactive content differentiate brands, especially in eCommerce.",
+    "Privacy compliance (GDPR, CCPA, Australian privacy law) and sustainability messaging build trust and loyalty."
+  ],
+  "faq": [
+    {
+      "q": "What are the biggest digital marketing trends for 2026?",
+      "a": "The main trends are AI integration, hyper-personalised customer journeys, voice and conversational search, immersive AR/VR and interactive content, video marketing, sustainability and ethical marketing, omnichannel strategies, stronger data privacy compliance, AI-powered predictive analytics and micro-influencer partnerships."
+    },
+    {
+      "q": "How should businesses optimise content for voice search?",
+      "a": "Write for natural-language questions, such as “what is the best coffee machine for a small Australian kitchen?”, use long-tail keywords and FAQ sections, and add structured data so assistants can understand the page."
+    },
+    {
+      "q": "Why are micro-influencers effective?",
+      "a": "Micro-influencers have smaller but highly engaged audiences with stronger trust, which can deliver better engagement and a more measurable, cost-effective return when paired with affiliate programmes and trackable campaigns."
+    },
+    {
+      "q": "Can Whitezebra Consulting run digital marketing for my business?",
+      "a": "Yes. Whitezebra Consulting provides social media management, SEO and content marketing, email campaigns, PPC advertising and analytics reporting as part of its offshore digital marketing service."
+    }
+  ]
 }

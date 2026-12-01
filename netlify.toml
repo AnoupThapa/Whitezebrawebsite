@@ -1,8 +1,8 @@
 [build]
-  command = "npm run build:blog"
+  command = "npm run build"
   publish = "."
 
-# Security Headers - Required for Best Practices Score
+# ---------- Security + SEO headers ----------
 [[headers]]
   for = "/*"
   [headers.values]
@@ -12,13 +12,71 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=()"
     Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+    # Google Fonts (CSS + font files) must be allowed or the site silently falls back to system fonts.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
     Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Resource-Policy = "cross-origin"
-    Cross-Origin-Embedder-Policy = "credentialless"
+
+# The demo admin pages must never be indexed (robots.txt alone does not stop indexing).
+[[headers]]
+  for = "/admin-*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+
+# ---------- Caching (Core Web Vitals / repeat visits) ----------
+[[headers]]
+  for = "/src/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/src/blogs_images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*.min.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/*.min.js"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+# ---------- Redirects: one canonical URL per page ----------
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
 
 [[redirects]]
-  from = "/src/blog-post.html"
-  to = "/src/:slug.html"
+  from = "/about"
+  to = "/src/about.html"
   status = 301
-  force = false
+
+[[redirects]]
+  from = "/services"
+  to = "/src/services.html"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/src/contact.html"
+  status = 301
+
+[[redirects]]
+  from = "/blog"
+  to = "/src/blog.html"
+  status = 301
+
+[[redirects]]
+  from = "/ourteam"
+  to = "/src/ourteam.html"
+  status = 301
