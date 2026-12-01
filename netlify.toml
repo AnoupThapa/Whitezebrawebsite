@@ -2,7 +2,7 @@
   command = "npm run build"
   publish = "."
 
-# Contact form posts to netlify/functions/contact.js, which emails Gmail (Netlify Forms is not used)
+# Contact form posts to netlify/functions/contact.js, which emails you and subscribes newsletter ticks through Brevo (Netlify Forms is not used)
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
